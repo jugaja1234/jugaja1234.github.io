@@ -686,7 +686,6 @@
         <a class="nav-a hide-sm" href="#channels">전체 채널</a>
         <a class="nav-a" href="https://www.instagram.com/marslog_kr/" target="_blank" rel="noopener">인스타</a>
         <a class="nav-a" href="https://www.tiktok.com/@marslog_kr" target="_blank" rel="noopener">틱톡</a>
-        <button class="nav-a" id="mini-pin-btn" type="button" style="border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;">🔒 내 미니앱</button>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 테마 전환">☀️</button>
       </nav>
     </div>
@@ -863,36 +862,6 @@
     </footer>
   </main>
 
-  <div id="pin-modal" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.72);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;">
-    <div style="width:min(380px,100%);background:var(--surface);border:1px solid var(--line-strong);border-radius:26px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
-      <div id="pin-step-lock">
-        <div style="font-size:28px;margin-bottom:6px;">🔒</div>
-        <h3 style="margin:0 0 6px;font-size:18px;font-weight:900;">내 미니앱 모음</h3>
-        <p style="margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.45;">비밀번호(PIN)를 입력하면<br>주가자 님 피클 앱의 모든 미니앱이 열려요.</p>
-        <input id="pin-input" type="password" inputmode="text" autocomplete="off" autocapitalize="none" maxlength="20" placeholder="비밀번호 입력" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:16px;text-align:center;letter-spacing:0.12em;outline:none;">
-        <div id="pin-err" style="min-height:18px;margin:8px 0 4px;font-size:12px;color:var(--accent);font-weight:700;"></div>
-        <div style="display:flex;gap:8px;margin-top:6px;">
-          <button id="pin-cancel" type="button" style="flex:1;padding:11px;border-radius:12px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;">닫기</button>
-          <button id="pin-ok" type="button" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;">열기</button>
-        </div>
-        <p style="margin:12px 0 0;font-size:11px;color:var(--muted);opacity:.78;">* 실제 데이터는 피클 앱 본인 계정에서만 열립니다.</p>
-      </div>
-      <div id="pin-step-list" style="display:none;text-align:left;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <h3 style="margin:0;font-size:17px;font-weight:900;">🔓 내 미니앱 5개</h3>
-          <button id="pin-close-2" type="button" style="border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;">닫기</button>
-        </div>
-        <div style="display:grid;gap:9px;">
-          <a href="pickle://mini-app?id=055fb9ad-d55c-47bb-8016-15e83c3a59d7" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;border:1px solid var(--line);"><span>📊</span><span style="flex:1;">10채널·자산 대시보드</span><span style="color:var(--accent);">→</span></a>
-          <a href="pickle://mini-app?id=053e9728-e8ae-41c5-a00a-37399fff60c9" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;border:1px solid var(--line);"><span>💰</span><span style="flex:1;">피클로 돈 벌자 : 수익 대시보드</span><span style="color:var(--accent);">→</span></a>
-          <a href="pickle://mini-app?id=0ff39fb9-a241-44e3-8547-c8de6190945c" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;border:1px solid var(--line);"><span>✍️</span><span style="flex:1;">AI 티 빼는 글쓰기 스튜디오</span><span style="color:var(--accent);">→</span></a>
-          <a href="pickle://mini-app?id=fb8ccb64-6320-46d3-a5d0-6492cf34be70" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;border:1px solid var(--line);"><span>🚗</span><span style="flex:1;">K7 차량관리</span><span style="color:var(--accent);">→</span></a>
-          <a href="pickle://mini-app?id=1a079072-b74c-49f3-a864-89c23553b014" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;border:1px solid var(--line);"><span>🌐</span><span style="flex:1;">잡동사니 비공개 미리보기</span><span style="color:var(--accent);">→</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
 <script>
 const ITEMS = [
   { cat:"life", tag:"SF 드라마", img:"assets/mars.jpg", title:"화성로그 MarsLog", desc:"김노을과 비숑 로미의 300일 화성 생존 연재 드라마", meta:"매일 06:00", url:"https://www.youtube.com/channel/UC9ij3lnY3farr8tP6h5G1kg" },
@@ -1046,34 +1015,6 @@ function setTheme(t) {
 }
 setTheme(localStorage.getItem("jugaja_v3_theme") || "dark");
 tBtn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-// Casual PIN gate for ALL personal Pickle mini-app shortcuts (pickle:// only opens in owner's app)
-const pinModal = document.getElementById("pin-modal");
-const pinLock = document.getElementById("pin-step-lock");
-const pinList = document.getElementById("pin-step-list");
-const pinInput = document.getElementById("pin-input");
-const pinErr = document.getElementById("pin-err");
-document.getElementById("mini-pin-btn").addEventListener("click", () => {
-  pinErr.textContent = "";
-  pinInput.value = "";
-  pinLock.style.display = "block";
-  pinList.style.display = "none";
-  pinModal.style.display = "flex";
-  setTimeout(() => pinInput.focus(), 60);
-});
-document.getElementById("pin-cancel").addEventListener("click", () => pinModal.style.display = "none");
-document.getElementById("pin-close-2").addEventListener("click", () => pinModal.style.display = "none");
-pinModal.addEventListener("click", e => { if (e.target === pinModal) pinModal.style.display = "none"; });
-function checkPin() {
-  if (pinInput.value.trim() === "qwer1234") {
-    pinLock.style.display = "none";
-    pinList.style.display = "block";
-  } else {
-    pinErr.textContent = "비밀번호가 맞지 않아요.";
-  }
-}
-document.getElementById("pin-ok").addEventListener("click", checkPin);
-pinInput.addEventListener("keydown", e => { if (e.key === "Enter") checkPin(); });
 </script>
 </body>
 </html>
