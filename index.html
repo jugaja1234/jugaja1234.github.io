@@ -623,6 +623,168 @@
   }
   .notice { font-size: 11.5px; color: var(--muted); opacity: .78; line-height: 1.4; }
 
+  /* In-app Browser Escape Notice */
+  .inapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 42px 7px 14px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    position: relative;
+  }
+  .inapp strong { color: var(--accent); font-weight: 800; }
+  .inapp.hide { display: none; }
+  .inapp-close {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Coupang Deal Cards */
+  .deals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .deal {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .deal::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .deal-top { display: flex; align-items: center; gap: 11px; }
+  .deal-icon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .deal-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .deal h3 { margin: 0; font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+  .deal p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .deal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .deal-stat {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .deal-stat b { display: block; font-size: 14px; font-weight: 900; letter-spacing: -0.02em; }
+  .deal-stat span { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .deal-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+  .deal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--bg);
+    min-height: 42px;
+  }
+  .deal-btn.line { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  .deal-note { font-size: 11px; color: var(--muted); opacity: .85; line-height: 1.45; }
+  .disclosure {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    border: 1px dashed var(--line-strong);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Upcoming Revenue Channels */
+  .soon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .soon-card {
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: 24px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .soon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gold) 18%, transparent);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .soon-card h3 { margin: 2px 0 0; font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .soon-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .soon-btn {
+    margin-top: 6px;
+    width: fit-content;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
   .empty {
     grid-column: 1/-1;
     padding: 40px 20px;
@@ -656,6 +818,11 @@
 </style>
 </head>
 <body>
+  <div class="inapp" id="inapp" role="note">
+    <span>📱 스레드·인스타에서 링크가 안 열리면 <strong>우측 상단 ⋯ → 외부 브라우저로 열기</strong></span>
+    <button class="inapp-close" id="inapp-close" type="button" aria-label="안내 닫기">✕</button>
+  </div>
+
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
       <span>● 06:00 화성로그 MarsLog</span>
@@ -684,6 +851,8 @@
       <nav class="nav-links">
         <a class="nav-a hide-sm" href="#cast">캐릭터</a>
         <a class="nav-a hide-sm" href="#channels">전체 채널</a>
+        <a class="nav-a hide-sm" href="#shop">꿀템</a>
+        <a class="nav-a hide-sm" href="#contact">협업 문의</a>
         <a class="nav-a" href="https://www.instagram.com/marslog_kr/" target="_blank" rel="noopener">인스타</a>
         <a class="nav-a" href="https://www.tiktok.com/@marslog_kr" target="_blank" rel="noopener">틱톡</a>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="화면 테마 전환">☀️</button>
@@ -841,24 +1010,125 @@
       <div class="grid" id="grid"></div>
     </section>
 
-    <section class="promos">
-      <div class="promo">
-        <h3>🛒 오늘의 쿠팡 골드박스</h3>
-        <p>정보마당·다줄게에서 고른 생활 절약 꿀템과 한정 특가를 한 번에 확인하세요.</p>
-        <a class="promo-btn" href="https://link.coupang.com/a/joHUFrBowC" target="_blank" rel="noopener">골드박스 보러 가기 →</a>
-        <div class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    <section id="shop">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Coupang Partners · 추천 꿀템</div>
+          <h2>🛒 쿠팡 추천 꿀템</h2>
+        </div>
+        <div class="sec-sub">평점·후기는 확인 시점 기준 · 실시간 가격은 쿠팡에서 확인하세요</div>
       </div>
+
+      <div class="deals">
+        <article class="deal">
+          <div class="deal-top">
+            <div class="deal-icon" aria-hidden="true">🔥</div>
+            <div>
+              <div class="deal-tag">다 줄게 EP.01 · 겨울 꿀템</div>
+              <h3>애니클리어 미니 조약돌 손난로·보조배터리 5,000mAh</h3>
+            </div>
+          </div>
+          <p>일회용 핫팩 대신 143g 충전식 손난로. 양면 3단계 발열(45·50·55℃)에 보조배터리 2in1.</p>
+          <div class="deal-stats">
+            <div class="deal-stat"><b>13,900원대</b><span>가격 · 12/24 확인</span></div>
+            <div class="deal-stat"><b>★ 4.5</b><span>쿠팡 평점 · 12/24 확인</span></div>
+            <div class="deal-stat"><b>7,400여 건</b><span>후기 · 12/24 확인</span></div>
+          </div>
+          <div class="deal-foot">
+            <a class="deal-btn" href="https://link.coupang.com/a/joHUFrBowC" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 가격 확인 →</a>
+            <a class="deal-btn line" href="https://www.youtube.com/shorts/tJynKpNDFs8" target="_blank" rel="noopener">영상으로 보기 ▶</a>
+          </div>
+          <div class="deal-note">2026.12.24 확인 기준이며 가격·재고·옵션은 변동될 수 있어요.</div>
+        </article>
+
+        <article class="deal">
+          <div class="deal-top">
+            <div class="deal-icon" aria-hidden="true">🏷️</div>
+            <div>
+              <div class="deal-tag">오늘의 특가</div>
+              <h3>쿠팡 골드박스</h3>
+            </div>
+          </div>
+          <p>매일 바뀌는 골드박스 한정 특가. 1~3만 원대 생활 꿀템 위주로 골라 소개해요.</p>
+          <div class="deal-stats">
+            <div class="deal-stat"><b>매일 갱신</b><span>특가 구성</span></div>
+            <div class="deal-stat"><b>로켓배송</b><span>배송</span></div>
+            <div class="deal-stat"><b>실시간</b><span>가격 확인</span></div>
+          </div>
+          <div class="deal-foot">
+            <a class="deal-btn" href="https://link.coupang.com/a/joHUFrBowC" target="_blank" rel="noopener nofollow sponsored">골드박스 보러 가기 →</a>
+          </div>
+          <div class="deal-note">가격·평점·후기 수는 쿠팡 페이지에서 실시간으로 확인하세요.</div>
+        </article>
+
+        <article class="deal">
+          <div class="deal-top">
+            <div class="deal-icon" aria-hidden="true">🛍️</div>
+            <div>
+              <div class="deal-tag">매주 월·수·금</div>
+              <h3>주가자의 다 줄게</h3>
+            </div>
+          </div>
+          <p>1~3만 원대 생활 꿀템을 직접 골라 장점과 단점까지 솔직하게 정리한 쇼핑 쇼츠.</p>
+          <div class="deal-stats">
+            <div class="deal-stat"><b>1~3만 원대</b><span>가격대</span></div>
+            <div class="deal-stat"><b>솔직 단점</b><span>함께 정리</span></div>
+            <div class="deal-stat"><b>월·수·금</b><span>업로드</span></div>
+          </div>
+          <div class="deal-foot">
+            <a class="deal-btn" href="https://www.youtube.com/@jugaja" target="_blank" rel="noopener">채널 구독하기 →</a>
+          </div>
+          <div class="deal-note">새 꿀템은 영상 설명란의 쿠팡 링크에서 확인할 수 있어요.</div>
+        </article>
+      </div>
+
+      <div class="disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격·평점·후기 수는 확인 시점 기준이며 변동될 수 있습니다. · 직접 사용 후기가 아닌 스펙·공개 후기 기반 정리입니다.
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Coming Soon</div>
+          <h2>수익 창구 확장 준비 중</h2>
+        </div>
+        <div class="sec-sub">심사·개설이 끝나면 이 자리에 바로 연결됩니다</div>
+      </div>
+      <div class="soon-grid">
+        <div class="soon-card">
+          <span class="soon-badge">🌱 오픈 예정 · 심사 준비 중</span>
+          <h3>네이버 쇼핑커넥트</h3>
+          <p>네이버 쇼핑 상품을 추천하고 수수료를 받는 프로그램입니다. 심사가 끝나면 이 자리에 추천 상품 카드가 연결됩니다.</p>
+          <span class="soon-btn">준비 중</span>
+        </div>
+        <div class="soon-card">
+          <span class="soon-badge">💄 오픈 예정 · 심사 준비 중</span>
+          <h3>올리브영 큐레이터</h3>
+          <p>뷰티·건강 꿀템을 추천하는 올리브영 큐레이터 프로그램입니다. 준비가 끝나면 이 자리에 추천 상품 카드가 연결됩니다.</p>
+          <span class="soon-btn">준비 중</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="promos" id="contact">
       <div class="promo pk">
         <h3>✨ AI 비서 피클(Pickle)</h3>
         <p>공시 정리, 블로그 점검, 10개 채널 운영까지 직접 맡겨 쓰는 AI 비서를 시작해 보세요.</p>
         <a class="promo-btn" href="https://pickle.com/i/9BF83KBYTS9H" target="_blank" rel="noopener">초대장으로 시작하기 →</a>
         <div class="notice">초대 링크로 가입 시 양쪽 모두 보상을 받을 수 있습니다.</div>
       </div>
+      <div class="promo">
+        <h3>🤝 협업 · 비즈니스 문의</h3>
+        <p>동네 가게·소상공인 배너, 채널 협찬, 콘텐츠 제휴 문의를 받습니다. 메일 주시면 확인 후 답장드립니다.</p>
+        <a class="promo-btn" href="mailto:ilmare35353535@gmail.com?subject=%5B%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EA%B0%80%EC%9E%90%EC%9D%98%20%EC%9E%A1%EB%8F%99%EC%82%AC%EB%8B%88">✉️ 협업·제휴 문의하기</a>
+        <div class="notice">문의 메일: ilmare35353535@gmail.com</div>
+      </div>
     </section>
 
     <footer>
       <div><strong>주가자의 잡동사니</strong> · 공유 주소: <span class="url-chip">https://jugaja1234.github.io/</span></div>
-      <div>업데이트: 2026-12-28 · 주식·공시는 공개 자료 기반 팩트 정리이며 투자 권유가 아닙니다.</div>
+      <div>업데이트: 2026-12-30 · 협업 문의: ilmare35353535@gmail.com · 주식·공시는 공개 자료 기반 팩트 정리이며 투자 권유가 아닙니다.</div>
     </footer>
   </main>
 
@@ -1015,6 +1285,17 @@ function setTheme(t) {
 }
 setTheme(localStorage.getItem("jugaja_v3_theme") || "dark");
 tBtn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+// In-app browser escape notice (close for this session)
+const inappEl = document.getElementById("inapp");
+const inappBtn = document.getElementById("inapp-close");
+let inappClosed = false;
+try { inappClosed = sessionStorage.getItem("jugaja_inapp_closed") === "1"; } catch (e) {}
+if (inappClosed) inappEl.classList.add("hide");
+inappBtn.addEventListener("click", () => {
+  inappEl.classList.add("hide");
+  try { sessionStorage.setItem("jugaja_inapp_closed", "1"); } catch (e) {}
+});
 </script>
 </body>
 </html>
